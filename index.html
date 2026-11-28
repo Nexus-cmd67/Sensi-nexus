@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b12">
+  <title>Sensi-nexus | Sensibilidades para Free Fire</title>
+
+  <style>
+    :root {
+      --fondo: #090b12;
+      --panel: #121622;
+      --texto: #f4f6ff;
+      --suave: #a8afc3;
+      --verde: #a6ff00;
+      --cian: #00e5ff;
+      --borde: #282e40;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    @keyframes galaxiaFlujo {
+      0%, 100% {
+        background-position: 20% 10%, 80% 25%, 50% 80%, 0 0;
+      }
+      50% {
+        background-position: 75% 20%, 25% 55%, 45% 30%, 0 0;
+      }
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--texto);
+      background-color: var(--fondo);
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(166, 255, 0, 0.14) 0, transparent 36%),
+        radial-gradient(circle at 80% 25%, rgba(0, 229, 255, 0.13) 0, transparent 40%),
+        radial-gradient(circle at 50% 75%, rgba(88, 45, 160, 0.18) 0, transparent 45%),
+        radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+      background-size: 160% 160%, 160% 160%, 170% 170%, 38px 38px;
+      animation: galaxiaFlujo 14s ease-in-out infinite;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 20px 7%;
+      border-bottom: 1px solid var(--borde);
+      background: rgba(9, 11, 18, 0.65);
+      backdrop-filter: blur(6px);
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 900;
+    }
+
+    .logo span,
+    .hero h1 span {
+      color: var(--verde);
+    }
+
+    .badge {
+      padding: 8px 12px;
+      color: var(--verde);
+      background: #18230c;
+      border: 1px solid #507a14;
+      border-radius: 30px;
+      font-size: 0.8rem;
+    }
+
+    main {
+      width: min(1000px, 90%);
+      margin: 40px auto 50px;
+    }
+
+    .hero {
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2.3rem, 7vw, 4.5rem);
+    }
+
+    .hero p,
+    .seccion p,
+    .seccion li {
+      color: var(--suave);
+      line-height: 1.65;
+    }
+
+    .card {
+      padding: clamp(20px, 4vw, 34px);
+      background: linear-gradient(145deg, rgba(23, 28, 42, 0.92), rgba(16, 19, 29, 0.94));
+      border: 1px solid var(--borde);
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    input {
+      flex: 1;
+      min-width: 180px;
+      padding: 15px;
+      color: var(--texto);
+      background: #0b0e16;
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    input:focus {
+      border-color: var(--verde);
+    }
+
+    .estilo-label {
+      font-size: 0.88rem;
+      color: var(--suave);
+      margin-bottom: 8px;
+    }
+
+    .estilos-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .estilo-btn {
+      flex: 1;
+      min-width: 95px;
+      padding: 9px 10px;
+      color: var(--suave);
+      background: #0b0e16;
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .estilo-btn.activo {
+      color: #10140a;
+      background: var(--cian);
+      border-color: var(--cian);
+    }
+
+    .btn-generar {
+      width: 100%;
+      padding: 15px 22px;
+      color: #10140a;
+      background: var(--verde);
+      border: 0;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s, filter 0.15s;
+    }
+
+    .btn-generar:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .hint {
+      margin-top: 10px;
+      color: var(--suave);
+      font-size: 0.88rem;
+    }
+
+    #resultado {
+      margin-top: 24px;
+    }
+
+    .oculto {
+      display: none;
+    }
+
+    .resultado-titulo {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .resultado-titulo h2 {
+      margin: 0;
+    }
+
+    .chip {
+      padding: 7px 11px;
+      color: var(--cian);
+      background: #0a2026;
+      border: 1px solid #155866;
+      border-radius: 30px;
+      font-size: 0.8rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .dato {
+      padding: 16px;
+      background: #0b0e16;
+      border: 1px solid var(--borde);
+      border-radius: 14px;
+    }
+
+    .dato small {
+      display: block;
+      margin-bottom: 9px;
+      color: var(--suave);
+    }
+
+    .dato strong {
+      color: var(--verde);
+      font-size: 1.65rem;
+    }
+
+    .aviso {
+      padding: 15px;
+      color: #d7f8ff;
+      background: #0b1a20;
+      border-left: 3px solid var(--cian);
+      border-radius: 8px;
+      line-height: 1.5;
+    }
+
+    .aviso.error {
+      color: #ffe4b2;
+      background: #251b0b;
+      border-color: #ffbd4a;
+    }
+
+    .seccion {
+      margin-top: 34px;
+    }
+
+    .seccion h2 {
+      margin-bottom: 12px;
+    }
+
+    .lista-marcas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .marca {
+      padding: 9px 12px;
+      color: #dce1f0;
+      background: rgba(21, 26, 39, 0.88);
+      border: 1px solid var(--borde);
+      border-radius: 9px;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      padding: 26px;
+      color: var(--suave);
+      border-top: 1px solid var(--borde);
+      background: rgba(9, 11, 18, 0.7);
+      text-align: center;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">🎯 <span>Sensi</span>-nexus</div>
+    <div class="badge">FREE FIRE • GAMING</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Encuentra tu <span>sensi</span></h1>
+      <p>
+        Escribe el modelo de tu celular para generar una sensibilidad adaptada
+        a su marca y estilo de juego.
+      </p>
+    </section>
+
+    <section class="card">
+      <label for="telefono">¿Qué celular usas?</label>
+
+      <div class="controls-row">
+        <input
+          id="telefono"
+          list="modelos"
+          placeholder="Ejemplo: Infinix Note 50 Pro o Galaxy A12"
+          autocomplete="off"
+        >
+        <datalist id="modelos"></datalist>
+      </div>
+
+      <div class="estilo-label">Estilo de juego:</div>
+      <div class="estilos-bar" role="group" aria-label="Estilo de juego">
+        <button type="button" class="estilo-btn activo" data-estilo="equilibrado">Equilibrado</button>
+        <button type="button" class="estilo-btn" data-estilo="rush">Agresivo / Rush</button>
+        <button type="button" class="estilo-btn" data-estilo="control">Preciso / Control</button>
+      </div>
+
+      <button id="botonBuscar" class="btn-generar" type="button">GENERAR SENSI</button>
+
+      <div class="hint">
+        Funciona con cualquier modelo que escribas, esté o no en la lista de sugerencias.
+      </div>
+
+      <div id="resultado" class="oculto" aria-live="polite"></div>
+    </section>
+
+    <section class="seccion">
+      <h2>📱 Marcas con generador dedicado</h2>
+      <div class="lista-marcas">
+        <span class="marca">Infinix</span>
+        <span class="marca">POCO</span>
+        <span class="marca">Redmi / Xiaomi</span>
+        <span class="marca">Samsung</span>
+        <span class="marca">Motorola</span>
+        <span class="marca">REDMAGIC</span>
+        <span class="marca">realme</span>
+        <span class="marca">TECNO</span>
+        <span class="marca">HONOR</span>
+        <span class="marca">OPPO</span>
+        <span class="marca">vivo</span>
+        <span class="marca">iPhone</span>
+        <span class="marca">OnePlus</span>
+        <span class="marca">Google Pixel</span>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <h2>⚙️ Cómo probar la sensibilidad</h2>
+      <ol>
+        <li>Escribe tu modelo, elige tu estilo de juego y presiona <b>Generar sensi</b>.</li>
+        <li>En Free Fire, entra a <b>Configuración → Sensibilidad</b>.</li>
+        <li>Coloca los valores y pruébalos en el campo de entrenamiento.</li>
+        <li>Si la mira se pasa del objetivo, baja de 3 a 5 puntos; si se queda corta, súbelos.</li>
+        <li>Haz ajustes pequeños y prueba de nuevo antes de cambiar todos los valores.</li>
+      </ol>
+      <p>
+        <b>Importante:</b> estos valores son una base inicial para calibrar según tu pantalla,
+        FPS y forma de levantar mira.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    Sensi-nexus • Proyecto de fans. No está afiliado ni patrocinado por Garena.
+  </footer>
+
+  <script>
+    const modelos = [
+      "Infinix Hot 40", "Infinix Hot 40 Pro", "Infinix Hot 50",
+      "Infinix Hot 50 Pro", "Infinix Hot 50 Pro+", "Infinix Note 30",
+      "Infinix Note 40", "Infinix Note 40 Pro", "Infinix Note 50",
+      "Infinix Note 50 Pro", "Infinix GT 20 Pro",
+      "POCO C65", "POCO C75", "POCO M6", "POCO M6 Pro",
+      "POCO X6", "POCO X6 Pro", "POCO X7", "POCO X7 Pro",
+      "POCO F6", "POCO F7",
+      "Redmi 12", "Redmi 13C", "Redmi 14C",
+      "Redmi Note 12", "Redmi Note 13", "Redmi Note 13 Pro",
+      "Redmi Note 14", "Redmi Note 14 Pro", "Xiaomi 14",
+      "Galaxy A12", "Galaxy A14", "Galaxy A15", "Galaxy A16",
+      "Galaxy A25", "Galaxy A35", "Galaxy A55",
+      "Galaxy S23", "Galaxy S24", "Galaxy S25",
+      "Moto G24", "Moto G34", "Moto G54", "Moto G84",
+      "Moto G85", "Edge 50 Fusion", "Edge 50 Pro",
+      "REDMAGIC 9 Pro", "REDMAGIC 9S Pro", "REDMAGIC 10 Pro",
+      "realme C67", "realme 12 Pro", "realme GT 6", "realme GT 6T",
+      "TECNO Spark 20", "TECNO Camon 30", "HONOR X8b", "HONOR 200",
+      "OPPO Reno12", "vivo V30",
+      "iPhone 12", "iPhone 13", "iPhone 14", "iPhone 15", "iPhone 16",
+      "OnePlus 12R", "OnePlus 13", "Google Pixel 8a", "Google Pixel 9"
+    ];
+
+    const perfilesMarca = {
+      infinix: {
+        nombre: "Infinix",
+        general: 192, puntoRojo: 185, mira2x: 178, mira4x: 170, francotirador: 120, camara: 165,
+        tip: "Perfil Infinix: buena respuesta para levantar mira en corta y media distancia; ajusta 4x si notas sobrepaso."
+      },
+      poco: {
+        nombre: "POCO",
+        general: 195, puntoRojo: 188, mira2x: 180, mira4x: 172, francotirador: 124, camara: 168,
+        tip: "Perfil POCO: enfoque ágil para pantallas rápidas; prueba primero en entrenamiento antes de subir más."
+      },
+      redmi: {
+        nombre: "Redmi / Xiaomi",
+        general: 189, puntoRojo: 181, mira2x: 173, mira4x: 165, francotirador: 118, camara: 160,
+        tip: "Perfil Redmi / Xiaomi: equilibrio estable entre control y velocidad de giro."
+      },
+      xiaomi: {
+        nombre: "Redmi / Xiaomi",
+        general: 191, puntoRojo: 184, mira2x: 176, mira4x: 168, francotirador: 120, camara: 162,
+        tip: "Perfil Xiaomi: respuesta fluida con margen para afinar miras largas."
+      },
+      samsung: {
+        nombre: "Samsung",
+        general: 185, puntoRojo: 177, mira2x: 169, mira4x: 161, francotirador: 114, camara: 155,
+        tip: "Perfil Samsung: base controlada para evitar que la mira se pase al iniciar el disparo."
+      },
+      galaxy: {
+        nombre: "Samsung",
+        general: 185, puntoRojo: 177, mira2x: 169, mira4x: 161, francotirador: 114, camara: 155,
+        tip: "Perfil Samsung Galaxy: ajuste progresivo ideal para tiros limpios y estables."
+      },
+      motorola: {
+        nombre: "Motorola",
+        general: 187, puntoRojo: 179, mira2x: 171, mira4x: 163, francotirador: 116, camara: 158,
+        tip: "Perfil Motorola: punto medio cómodo para alternar entre rusheo y mira a media distancia."
+      },
+      moto: {
+        nombre: "Motorola",
+        general: 187, puntoRojo: 179, mira2x: 171, mira4x: 163, francotirador: 116, camara: 158,
+        tip: "Perfil Moto: base versátil para calibrar según la fluidez de tu pantalla."
+      },
+      redmagic: {
+        nombre: "REDMAGIC",
+        general: 199, puntoRojo: 192, mira2x: 185, mira4x: 177, francotirador: 130, camara: 175,
+        tip: "Perfil REDMAGIC: pensado para alta reactividad; baja un poco si sientes la mira muy ligera."
+      },
+      realme: {
+        nombre: "realme",
+        general: 190, puntoRojo: 182, mira2x: 174, mira4x: 166, francotirador: 118, camara: 162,
+        tip: "Perfil realme: buena soltura para cambios rápidos de objetivo."
+      },
+      tecno: {
+        nombre: "TECNO",
+        general: 186, puntoRojo: 178, mira2x: 170, mira4x: 162, francotirador: 115, camara: 156,
+        tip: "Perfil TECNO: inicio equilibrado para mantener control en enfrentamientos cercanos."
+      },
+      honor: {
+        nombre: "HONOR",
+        general: 188, puntoRojo: 180, mira2x: 172, mira4x: 164, francotirador: 117, camara: 159,
+        tip: "Perfil HONOR: configuración balanceada con buen seguimiento en movimiento."
+      },
+      oppo: {
+        nombre: "OPPO",
+        general: 188, puntoRojo: 180, mira2x: 172, mira4x: 164, francotirador: 117, camara: 159,
+        tip: "Perfil OPPO: base limpia y constante para afinar a tu gusto."
+      },
+      vivo: {
+        nombre: "vivo",
+        general: 188, puntoRojo: 180, mira2x: 172, mira4x: 164, francotirador: 117, camara: 159,
+        tip: "Perfil vivo: respuesta equilibrada para empezar a calibrar en entrenamiento."
+      },
+      iphone: {
+        nombre: "iPhone",
+        general: 191, puntoRojo: 184, mira2x: 176, mira4x: 168, francotirador: 122, camara: 165,
+        tip: "Perfil iPhone: base fluida para iOS; ajusta francotirador y 4x según tu comodidad."
+      },
+      oneplus: {
+        nombre: "OnePlus",
+        general: 193, puntoRojo: 186, mira2x: 178, mira4x: 170, francotirador: 122, camara: 166,
+        tip: "Perfil OnePlus: configuración rápida pensada para transiciones suaves."
+      },
+      pixel: {
+        nombre: "Google Pixel",
+        general: 186, puntoRojo: 178, mira2x: 170, mira4x: 162, francotirador: 115, camara: 157,
+        tip: "Perfil Google Pixel: punto de partida estable para calibrar paso a paso."
+      },
+      generico: {
+        nombre: "Otra marca / General",
+        general: 184, puntoRojo: 176, mira2x: 168, mira4x: 160, francotirador: 112, camara: 154,
+        tip: "Perfil general: excelente punto de partida para cualquier celular y ajustable en entrenamiento."
+      }
+    };
+
+    const ajustesEstilo = {
+      equilibrado: { delta: 0, etiqueta: "Equilibrado" },
+      rush: { delta: 5, etiqueta: "Agresivo / Rush" },
+      control: { delta: -5, etiqueta: "Preciso / Control" }
+    };
+
+    let estiloActual = "equilibrado";
+
+    const datalist = document.getElementById("modelos");
+    const inputTelefono = document.getElementById("telefono");
+    const botonesEstilo = document.querySelectorAll(".estilo-btn");
+    const botonBuscar = document.getElementById("botonBuscar");
+    const resultado = document.getElementById("resultado");
+
+    modelos.forEach((modelo) => {
+      const opcion = document.createElement("option");
+      opcion.value = modelo;
+      datalist.appendChild(opcion);
+    });
+
+    function normalizarTexto(texto) {
+      return texto.trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function detectarPerfilMarca(consulta) {
+      for (const clave of Object.keys(perfilesMarca)) {
+        if (clave !== "generico" && consulta.includes(clave)) {
+          return perfilesMarca[clave];
+        }
+      }
+      return perfilesMarca.generico;
+    }
+
+    function variacionModelo(texto) {
+      let suma = 0;
+      for (let i = 0; i < texto.length; i++) {
+        suma += texto.charCodeAt(i);
+      }
+      return suma % 5;
+    }
+
+    function limitarSensi(valor) {
+      return Math.max(0, Math.min(200, valor));
+    }
+
+    function buscarSensi() {
+      const consulta = normalizarTexto(inputTelefono.value);
+      resultado.classList.remove("oculto");
+
+      if (!consulta) {
+        resultado.innerHTML = `
+          <div class="aviso error">
+            Escribe el modelo de tu celular antes de presionar <b>Generar sensi</b>.
+          </div>
+        `;
+        return;
+      }
+
+      const coincidenciaLista = modelos.find((m) => normalizarTexto(m) === consulta);
+      const tituloModelo = coincidenciaLista || inputTelefono.value.trim();
+      const perfil = detectarPerfilMarca(consulta);
+      const estilo = ajustesEstilo[estiloActual] || ajustesEstilo.equilibrado;
+      const extra = variacionModelo(consulta) - 2;
+      const cambio = estilo.delta + extra;
+
+      const sensi = {
+        general: limitarSensi(perfil.general + cambio),
+        puntoRojo: limitarSensi(perfil.puntoRojo + cambio),
+        mira2x: limitarSensi(perfil.mira2x + cambio),
+        mira4x: limitarSensi(perfil.mira4x + cambio),
+        francotirador: limitarSensi(perfil.francotirador + cambio),
+        camara: limitarSensi(perfil.camara + cambio)
+      };
+
+      resultado.innerHTML = `
+        <div class="resultado-titulo">
+          <h2>${tituloModelo}</h2>
+          <span class="chip">${perfil.nombre} • ${estilo.etiqueta}</span>
+        </div>
+
+        <div class="grid">
+          <div class="dato">
+            <small>General</small>
+            <strong>${sensi.general}</strong>
+          </div>
+          <div class="dato">
+            <small>Punto rojo</small>
+            <strong>${sensi.puntoRojo}</strong>
+          </div>
+          <div class="dato">
+            <small>Mira 2X</small>
+            <strong>${sensi.mira2x}</strong>
+          </div>
+          <div class="dato">
+            <small>Mira 4X</small>
+            <strong>${sensi.mira4x}</strong>
+          </div>
+          <div class="dato">
+            <small>Francotirador</small>
+            <strong>${sensi.francotirador}</strong>
+          </div>
+          <div class="dato">
+            <small>Cámara</small>
+            <strong>${sensi.camara}</strong>
+          </div>
+        </div>
+
+        <div class="aviso">
+          ${perfil.tip}
+        </div>
+      `;
+    }
+
+    botonesEstilo.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        botonesEstilo.forEach((b) => b.classList.remove("activo"));
+        btn.classList.add("activo");
+        estiloActual = btn.dataset.estilo;
+        if (!resultado.classList.contains("oculto") && inputTelefono.value.trim()) {
+          buscarSensi();
+        }
+      });
+    });
+
+    botonBuscar.addEventListener("click", buscarSensi);
+    inputTelefono.addEventListener("keydown", (evento) => {
+      if (evento.key === "Enter") {
+        buscarSensi();
+      }
+    });
+  </script>
+</body>
+</html>
